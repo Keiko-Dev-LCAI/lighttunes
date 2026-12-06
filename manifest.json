@@ -1,0 +1,17 @@
+{
+  "name": "LightTunes",
+  "short_name": "LightTunes",
+  "description": "Music on Lightchain",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f7fc",
+  "theme_color": "#7c5ce0",
+  "icons": [
+    {
+      "src": "favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
