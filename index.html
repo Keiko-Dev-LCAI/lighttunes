@@ -3266,9 +3266,10 @@ async function doUpload() {
 
   try {
     // ── Step 1: Send upload fee (skipped when promo fee is 0) ───────────────
-    if (!feeData || typeof feeData.fee_lcai !== 'number') {
-      updateUploadProgressUI(0, 'Loading upload fee…');
-      feeData = await fetchLtFee();
+    updateUploadProgressUI(0, 'Loading upload fee…');
+    feeData = await fetchLtFee();
+    if (feeData.busy) {
+      throw new Error('The relay is busy with another upload. Wait a few minutes and try again. You have not been charged.');
     }
     const signerObj = await provider.getSigner();
     if (feeData.fee_lcai > 0) {
@@ -3346,7 +3347,7 @@ async function doUpload() {
     const msg = err.reason || err.message || String(err) || 'Unknown error';
     let extra = '';
     if (paymentTxHash) {
-      extra = `<br><br>Fee payment tx:<br><code style="font-size:13px;word-break:break-all">${escHtml(paymentTxHash)}</code><br>If the relay never started, you can try uploading again without paying twice — contact support if stuck.`;
+      extra = `<br><br>Fee payment tx:<br><code style="font-size:13px;word-break:break-all">${escHtml(paymentTxHash)}</code><br>If the relay was busy before the upload started, wait and submit this same fee. If the upload started and then failed, that fee is already recorded and a new upload needs a new fee.`;
     }
     showUploadOverlayResult('error', msg, extra);
     showToast('Upload failed: ' + msg, true);
@@ -3925,7 +3926,7 @@ async function generateTunesDescription() {
 </script>
 <!-- X HANDLE -->
 <div style="text-align:center;padding:6px 16px 12px;font-size:13px;opacity:0.65;"><a href="https://x.com/KeikoDevLCAI" target="_blank" rel="noopener" style="color:#9b7fe8;text-decoration:none;font-weight:600;">𝕏 @KeikoDevLCAI</a></div>
-<div style="text-align:center;padding:4px 16px 12px;font-size:13px;opacity:0.75;"><a href="https://lightdex.app/" target="_blank" rel="noopener" style="color:#7ec8e3;text-decoration:none;font-weight:600;">Get LCAI · LCAI Swap ↗</a></div>
+<div style="text-align:center;padding:4px 16px 12px;font-size:13px;opacity:0.75;"><a href="https://bridge.lightchain.ai/" target="_blank" rel="noopener" style="color:#7ec8e3;text-decoration:none;font-weight:600;">Get LCAI ↗</a></div>
 
 <script>
 if (window.matchMedia('(display-mode: standalone)').matches) {
